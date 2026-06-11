@@ -1,9 +1,22 @@
-#ignore all folders starting with an underscore
-.homeybuild
-.vscode
-dev
+# Homey build
+.homeybuild/
+/.homeybuild/
+
+# VS Code
+.vscode/
+
+# Development
+dev/
 _*/
 
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
 
-# Added by Homey CLI
-/.homeybuild/
+# Environment
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
