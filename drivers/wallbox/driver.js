@@ -1,13 +1,10 @@
 'use strict'
-console.log('=== WALLBOX DRIVER FILE LOADED ===')
 
 const Homey = require('homey')
 const WallboxAPI = require('../../lib/wallbox_api')
 
 class wallbox extends Homey.Driver {
   async onInit () {
-    console.log('=== WALLBOX DRIVER INIT ===')
-    
     this._triggers = {}
     this.trigger_keys = [
       'charging_ended',
@@ -60,11 +57,7 @@ class wallbox extends Homey.Driver {
       const chargerGroups = await api.getChargers()
       const chargerDevices = chargerGroups['result']['groups'].map(
         chargerGroup => {
-          this.log('Found chargers group: ', chargerGroup['chargers'])
-
           return chargerGroup['chargers'].map(charger => {
-            this.log('Found charger: ', charger)
-
             return {
               name: charger['name'],
               data: {
@@ -82,7 +75,7 @@ class wallbox extends Homey.Driver {
       return chargerDevices.flat()
     })
   }
-  
+
   async onRepair (session, device) {
   session.setHandler('login', async data => {
     const user = data.username;

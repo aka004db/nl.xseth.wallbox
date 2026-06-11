@@ -1,7 +1,5 @@
 'use strict';
 
-console.log('=== WALLBOX DEVICE FILE LOADED ===');
-
 const Homey = require('homey');
 const status_util = require('../../lib/statuses');
 const WallboxAPI = require('../../lib/wallbox_api');
@@ -21,7 +19,6 @@ const REQUIRED_CAPABILITIES = [
 class WallboxCharger extends Homey.Device {
 
   async onInit() {
-    this.log('=== WALLBOX DEVICE INIT START ===');
     this.log('Device init:', this.getName());
 
     this._name = this.getName();
@@ -71,8 +68,6 @@ class WallboxCharger extends Homey.Device {
       },
       1000 * 60 * 60 * 24 * 2
     );
-
-    this.log('=== WALLBOX DEVICE INIT DONE ===');
   }
 
   async ensureCapabilities() {
@@ -161,14 +156,12 @@ class WallboxCharger extends Homey.Device {
 
   async updateCapabilityValue(capability, value) {
     if (!this.hasCapability(capability)) {
-      this.log(`Skipping missing capability: ${capability}`);
       return;
     }
 
     const currentValue = this.getCapabilityValue(capability);
 
     if (currentValue !== value) {
-      this.log(`Setting [${capability}]:`, value);
       await this.setCapabilityValue(capability, value);
     }
   }
