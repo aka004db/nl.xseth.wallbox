@@ -1,12 +1,13 @@
 'use strict'
+console.log('=== WALLBOX DRIVER FILE LOADED ===')
 
 const Homey = require('homey')
 const WallboxAPI = require('../../lib/wallbox_api')
 
 class wallbox extends Homey.Driver {
   async onInit () {
-    console.log('onInit WallBox driver')
-
+    console.log('=== WALLBOX DRIVER INIT ===')
+    
     this._triggers = {}
     this.trigger_keys = [
       'charging_ended',
@@ -81,6 +82,29 @@ class wallbox extends Homey.Driver {
       return chargerDevices.flat()
     })
   }
+  
+  async onRepair (session, device) {
+  session.setHandler('login', async data => {
+    const user = data.username;
+    const pass = data.password;
+
+    const api = new WallboxAPI(user, pass, this.homey);
+    await api.authenticate();
+
+    await device.setSettings({
+      user,
+      pass,
+    });
+
+    if (device._api) {
+      device._api = new WallboxAPI(user, pass, this.homey);
+      await device._api.authenticate();
+      await device.poll();
+    }
+
+    return true;
+  });
+}
 }
 
 module.exports = wallbox
